@@ -1,0 +1,31 @@
+{
+  "name": "pystep",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Step-by-step visual dry runs of Python code, entirely in the browser.",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/copy-pyodide.mjs",
+    "predev": "node scripts/copy-pyodide.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "prebuild": "node scripts/copy-pyodide.mjs",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test:tracer": "python3 tests/test_tracer.py"
+  },
+  "dependencies": {
+    "monaco-editor": "^0.53.0",
+    "pyodide": "^314.0.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}
