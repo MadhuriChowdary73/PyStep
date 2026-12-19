@@ -1,78 +1,131 @@
-# PyStep
+<div align="center">
 
-Write or paste Python, press **Run**, and step through the execution line by line. See the call stack, every variable (lists as cells, changed values highlighted), and the `print()` output at each step.
+# 🪜 PyStep
 
-Everything runs in your browser: React + TypeScript + Vite, Monaco Editor, and Pyodide inside a Web Worker. There is no backend.
+### Don't just read code. **Watch it run.**
 
-> **Learning tool, not a secure sandbox.** Code runs client-side in a Web Worker. That does not make it safe to run untrusted code.
+Write Python, press **Run**, and step through it one line at a time.
+See every variable, every list cell and every function call as it happens.
 
-## Function-test mode (LeetCode / TUF style)
+**[▶ Try it live](https://<user>.github.io/<repo-name>/)** · runs 100% in your browser · no sign-up · no server
 
-If your code has a `class Solution` (or top-level functions), PyStep can call it for you instead of running the whole file:
+<!-- Add a screenshot or GIF here: ![PyStep screenshot](docs/screenshot.png) -->
 
-* Tick **Test a function** (it switches on automatically for `class Solution`). Only the called method is traced, using the case you pick.
-* Each case has an **Input** (Python arguments, e.g. `[2, 7, 11, 15], 9`) and an optional **Expected** output. **Run & trace case** steps through the selected case; **Run all cases** checks every case at once without recording steps (like a judge's *Submit*).
-* **Random case** builds an input from your type hints (`List[int]`, `int`, `str`, `List[List[int]]`, ...). Without hints, type the input yourself.
-* Results are *pass*, *same items in a different order* (useful for problems that accept any order, like 3Sum), or *wrong answer*. A mistake in the input is reported separately from a bug in your algorithm.
-* The usual LeetCode names (`List`, `Optional`, `deque`, `defaultdict`, `heapq`, `bisect`, `math`, ...) are pre-imported in this mode. Code outside the class runs untraced. `ListNode`/`TreeNode` are not provided, so define them in your code.
-* "Practice points" (5 per passing case) are a simple local counter stored in your browser.
+</div>
 
-## Install and run
+---
 
-Requires Node.js 18+ (developed on Node 22).
+## 🧠 Why visualising works
 
-```bash
-npm install          # also copies the Pyodide runtime into public/pyodide
-npm run dev          # http://localhost:5173
+Reading code is like reading a recipe. Running code is like cooking, but it all happens in one second and you only see the final dish.
+
+Most beginners get stuck because the **middle** is invisible: *what is `mid` right now? Why did the loop run again? Where did that value come from?*
+
+PyStep slows the program down so you can see the middle:
+
+| You normally... | With PyStep you... |
+|---|---|
+| Guess what a variable holds | **See** its value at every step |
+| Add `print()` everywhere | See all variables **without changing your code** |
+| Lose track inside recursion | Watch the **call stack** grow and unwind |
+| Wonder if your loop is right | Watch `i`, `j`, `low`, `high` **move across the list** |
+| Hit a bug and re-read for an hour | Step to the line where it **goes wrong** |
+
+> 💡 **The learning loop:** *predict → step → compare → fix.* Before pressing **Next**, guess what will change. Then check. Every wrong guess teaches you something.
+
+---
+
+## 🎮 How to use it (60 seconds)
+
+```text
+1️⃣  Pick an example (or paste your own code)
+2️⃣  Press  ▶ RUN
+3️⃣  Press  Next ▶  and watch the line, the variables and the output
+4️⃣  Press  ◀ Previous  to go back and re-check anything
+5️⃣  Press  Play  to watch it like a movie (change the speed)
 ```
 
-Production build:
+**Keyboard:** `←` `→` step, `Home` jumps to the first step, `Ctrl/Cmd + Enter` runs the code.
 
-```bash
-npm run build        # type-checks, then builds into dist/
-npm run preview      # serves dist/ on http://localhost:4173
+---
+
+## 👀 What you see on screen
+
+```text
+┌─────────────────────────┐   ┌──────────────────────────────────┐
+│  CODE EDITOR            │   │  WHAT IS HAPPENING               │
+│  ...                    │   │  "State before this line runs"   │
+│▶ mid = (low + high)//2  │   │  Line 10: about to run mid = ... │
+│  if items[mid] == x:    │   │  Since the previous step:        │
+│  ...                    │   │   `low` changed: 0 → 5           │
+├─────────────────────────┤   ├──────────────────────────────────┤
+│ First Prev Play Next    │   │  VARIABLES                       │
+│ Step 7 of 24  ███░░░░░  │   │  items  [ 2 | 5 | 8 | 12 | 16 ]  │
+│                         │   │                  ▲ mid           │
+└─────────────────────────┘   │  PRINTED OUTPUT                  │
+                              └──────────────────────────────────┘
 ```
 
-Tracer tests (plain Python 3.10+, no browser):
+- 🟨 **Yellow line** = the line that is **about to run** (not one that already ran).
+- 🟧 **Orange** = a value that **changed** since the previous step.
+- 🟩 **Green** = a **new** value.
+- 🚩 **Pink flags** under list cells = pointers such as `i`, `j`, `low`, `mid`, `high`. These are guessed from variable names.
+- 📚 **Call stack** = one card per active function call (great for recursion).
+- 🖨️ **Printed output** is shown separately, and it rewinds when you step backwards.
 
-```bash
-npm run test:tracer
+---
+
+## 🗺️ Learning path (try these in order)
+
+| # | Example | What you will *see* | Concept |
+|---|---|---|---|
+| 1 | **Binary search** | `low`, `mid`, `high` flags closing in on the target | Divide and conquer |
+| 2 | **Bubble sort** | Neighbouring cells swapping and lighting up | Loops inside loops |
+| 3 | **Factorial** | The call stack stacking up, then unwinding with return values | Recursion |
+| 4 | **Fibonacci (memoized)** | A dictionary filling up, answers being reused | Caching |
+| 5 | **Breadth-first search** | A queue and a visited set changing as the graph is explored | Graphs |
+| 6 | **Reverse a linked list** | Node objects being re-pointed one at a time | Pointers |
+| 7 | **3Sum** and **Two Sum** | Two pointers, and a dict remembering numbers | Interview patterns |
+| 8 | **Runtime error demo** | Stepping to the exact line where a crash happens | Debugging |
+
+**Challenge for each example:** before pressing **Next**, say out loud what the next line will change. Then check.
+
+---
+
+## 🧪 LeetCode / TUF style practice
+
+Judges don't run your whole file. They call your function with test cases. PyStep does the same:
+
+1. Write a `class Solution` with your method (like on LeetCode).
+2. Tick **Test a function** (it switches on by itself).
+3. Add cases: an **input** like `[2, 7, 11, 15], 9` and an optional **expected** output.
+4. **Run & trace case** steps through the selected case.
+5. **Run all cases** checks every case at once, like *Submit*.
+6. **🎲 Random case** makes an input from your type hints (e.g. `nums: List[int]`).
+
+Results are *Passed*, *Same items, different order* (for problems where any order is accepted), or *Wrong answer*. A typo in your test input is reported separately from a bug in your algorithm.
+
+---
+
+## ⚙️ How it works
+
+```mermaid
+flowchart LR
+    A[Your code in Monaco editor] --> B[Web Worker]
+    B --> C[Pyodide: Python in WebAssembly]
+    C --> D[Tracer using sys.settrace]
+    D -->|one snapshot per line| E[Recorded trace]
+    E --> F[React UI: replay forwards and backwards]
 ```
 
-## Architecture
+1. Your code runs inside a **Web Worker**, so the page never freezes.
+2. A **tracer** (`src/python/tracer.py`) records a snapshot of the call stack, every variable and the output **before** each line runs.
+3. The whole trace comes back in **one message**, and the interface just replays it. Nothing is pre-written, and stepping backwards is simply showing an earlier snapshot.
 
-```
-React UI (main thread)                      Web Worker
-  App.tsx ── usePyRunner ── PyRunner ──────▶ pyodide.worker.ts
-  Monaco editor, controls,   run(code)         loads Pyodide, runs python/tracer.py
-  variables / output / errors ◀── one result ─ run_trace(code, maxSteps, timeout) -> JSON
-```
+**Built with:** React · TypeScript · Vite · Monaco Editor · Pyodide
 
-* `src/python/tracer.py` runs the program under `sys.settrace`, records a snapshot per executed line, and returns the whole trace as one JSON string (one message to the UI, not one per step).
-* `src/lib/runner.ts` owns the worker: one run at a time, hard-kill + replace on timeout/cancel/crash.
-* The UI only plays back the recorded trace; nothing is pre-written.
+---
 
-## Tracing approach
+## 🛡️ Safety and limits
 
-* A `line` event is reported **before** the line runs, so each step is labelled *"State before this line runs"*. Extra steps: `return` (a function is about to return a value), `error` (state when an exception was raised) and `end` (state after the program finished, so the last `print()` is visible).
-* Each step stores the full call stack (global scope plus every active function), each frame's variables, and how many output chunks exist so far. Output is therefore always consistent when you step backwards.
-* Values are serialized into small tagged structures: ints, floats, strings, bools, `None`, lists/tuples/`deque`, sets, dicts, and instances of your own classes (attributes shown). Cycles, very deep nesting, long strings/containers (shown truncated) and objects whose `repr` fails are handled; user `__repr__`/`__len__` are never called on your objects.
-* "Changed since the previous step" compares each frame's variables with the previous step (matched by frame id), down to individual list cells and dict entries.
-* Pointer markers (`low`, `mid`, `high`, `i`, `j`, ...) under list cells are **guessed from variable names** whose value is a valid index.
-
-## Safeguards
-
-* **Step limit**: 2,000 recorded steps (`src/config.ts`). When reached, the tracer stops the program and returns the steps recorded so far, with an explanation.
-* **Timeout**: 10 s. Python checks a soft deadline on every traced event and stops cleanly (partial trace kept). If the worker cannot answer (e.g. `time.sleep(60)`), the main thread terminates it after 3 more seconds and starts a fresh worker. No steps can be kept in that case. **Stop** and **Reset** do the same during a run.
-* Output is capped at 100,000 characters; recursion depth is capped at 700 while tracing; imports of non-standard-library modules are reported before running; `input()` raises a friendly `EOFError`.
-
-## Limitations
-
-* Only the Python standard library is available (no numpy etc.).
-* Function detection reads single-line `def` signatures with a regex; a multi-line signature needs the input typed by hand.
-* Only your code (file `<user>`) is traced, not library internals; comprehensions, lambdas and generator expressions are shown as part of the line that uses them, and generators do not get `return` steps.
-* A line that runs many times in one statement (e.g. a one-line comprehension) can appear as repeated steps.
-* The step explanations are heuristics based on the line's text plus the real next step; the variable data is exact.
-* Code that catches `BaseException`/uses bare `except:` can swallow the step-limit signal; the timeout still applies.
-* Editing the code after a run marks the trace as out of date (controls are disabled) until you run again.
-* Not tested on Safari/Firefox here; needs a browser with module Web Workers and WebAssembly.
+> ⚠️
