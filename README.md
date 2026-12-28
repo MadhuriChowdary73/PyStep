@@ -7,7 +7,7 @@
 Write Python, press **Run**, and step through it one line at a time.
 See every variable, every list cell and every function call as it happens.
 
-**[▶ Try it live](https://<user>.github.io/<repo-name>/)** · runs 100% in your browser · no sign-up · no server
+**[▶ Try it live](https://madhurichowdary73.github.io/PyStep/)** · runs 100% in your browser · no sign-up · no server
 
 <!-- Add a screenshot or GIF here: ![PyStep screenshot](docs/screenshot.png) -->
 
